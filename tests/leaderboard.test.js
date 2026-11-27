@@ -54,10 +54,12 @@ function fakeFetch(response = [], ok = true) {
 }
 
 test('top(today) filters by KST midnight and sends key headers', async () => {
-  const f = fakeFetch([{ nickname: 'a', score: 1, tool: null }]);
+  const f = fakeFetch([{ nickname: 'a', score: 1, top_animal: null }]);
   const lb = createLeaderboard({ url: 'https://x.supabase.co', anonKey: 'k', fetchFn: f });
   const rows = await lb.top({ period: 'today', now: new Date('2026-11-27T16:30:00Z') });
   assert.equal(rows.length, 1);
+  assert.ok(f.calls[0].url.includes('/rest/v1/forest_scores?'));
+  assert.ok(f.calls[0].url.includes('select=nickname,score,top_animal'));
   assert.ok(f.calls[0].url.includes('created_at=gte.2026-11-27T15:00:00.000Z'));
   assert.equal(f.calls[0].init.headers.apikey, 'k');
   assert.equal(f.calls[0].init.headers.Authorization, 'Bearer k');
@@ -73,15 +75,16 @@ test('top(all) has no date filter', async () => {
 test('failures throw', async () => {
   const lb = createLeaderboard({ url: 'https://x.supabase.co', anonKey: 'k', fetchFn: fakeFetch([], false) });
   await assert.rejects(lb.top({ period: 'all' }));
-  await assert.rejects(lb.submit({ nickname: 'a', score: 1, tool: null }));
+  await assert.rejects(lb.submit({ nickname: 'a', score: 1, top_animal: null }));
 });
 
 test('submit posts JSON', async () => {
   const f = fakeFetch([]);
   const lb = createLeaderboard({ url: 'https://x.supabase.co', anonKey: 'k', fetchFn: f });
-  await lb.submit({ nickname: '솔', score: 12, tool: '⌚ 스마트워치' });
+  await lb.submit({ nickname: '솔', score: 12, top_animal: '여우' });
   assert.equal(f.calls[0].init.method, 'POST');
-  assert.deepEqual(JSON.parse(f.calls[0].init.body), { nickname: '솔', score: 12, tool: '⌚ 스마트워치' });
+  assert.ok(f.calls[0].url.endsWith('/rest/v1/forest_scores'));
+  assert.deepEqual(JSON.parse(f.calls[0].init.body), { nickname: '솔', score: 12, top_animal: '여우' });
 });
 
 test('missing config makes a disabled leaderboard', async () => {

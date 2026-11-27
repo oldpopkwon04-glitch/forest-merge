@@ -35,26 +35,26 @@ export function rivalryMessage(myScore, rows, myNickname = null) {
   return `${target.nickname}님까지 ${target.score - myScore}점!`;
 }
 
-export function createLeaderboard({ url, anonKey, fetchFn = globalThis.fetch?.bind(globalThis) }) {
+export function createLeaderboard({ url, anonKey, table = 'forest_scores', fetchFn = globalThis.fetch?.bind(globalThis) }) {
   const enabled = Boolean(url && anonKey && fetchFn);
   const headers = { apikey: anonKey, Authorization: `Bearer ${anonKey}` };
-  const base = `${url}/rest/v1/scores`;
+  const base = `${url}/rest/v1/${table}`;
 
   async function top({ period, limit = 10, now = new Date() }) {
     if (!enabled) throw new Error('leaderboard disabled');
-    let q = `${base}?select=nickname,score,tool&order=score.desc&limit=1000`;
+    let q = `${base}?select=nickname,score,top_animal&order=score.desc&limit=1000`;
     if (period === 'today') q += `&created_at=gte.${kstMidnightIso(now)}`;
     const res = await fetchFn(q, { headers });
     if (!res.ok) throw new Error(`leaderboard ${res.status}`);
     return dedupeBest(await res.json()).slice(0, limit);
   }
 
-  async function submit({ nickname, score, tool }) {
+  async function submit({ nickname, score, top_animal }) {
     if (!enabled) throw new Error('leaderboard disabled');
     const res = await fetchFn(base, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ nickname, score, tool }),
+      body: JSON.stringify({ nickname, score, top_animal }),
     });
     if (!res.ok) throw new Error(`leaderboard ${res.status}`);
   }
