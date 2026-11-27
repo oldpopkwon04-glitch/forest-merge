@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2f6b45">
+  <title>숲속 동물 합치기</title>
+  <meta property="og:title" content="숲속 동물 합치기 🐯">
+  <meta property="og:description" content="같은 동물끼리 합쳐서 백두산 호랑이를 만들어라! 내 점수 깨봐">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐿️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="screen-intro" class="screen">
+      <div class="intro">
+        <canvas id="intro-art" class="intro-art"></canvas>
+        <h1>숲속 동물<br><span>합치기</span></h1>
+        <p class="intro-rule">같은 동물끼리 합쳐서<br><b>🐯 백두산 호랑이</b>를 만들어라!</p>
+        <canvas id="intro-ladder" class="intro-ladder"></canvas>
+        <p class="intro-tip">끌어서 조준 → 손 떼면 떨어짐 · 막히면 <b>🌳 숲 흔들기</b></p>
+        <button id="btn-start" class="btn btn-primary btn-big">시작하기</button>
+        <div class="intro-links">
+          <button id="btn-intro-dex" class="btn">📖 도감</button>
+          <button id="btn-intro-board" class="btn" hidden>🏆 순위표</button>
+        </div>
+      </div>
+    </section>
+    <section id="screen-game" class="screen"></section>
+    <section id="screen-result" class="screen"></section>
+    <section id="screen-dex" class="screen"></section>
+    <section id="screen-board" class="screen"></section>
+    <button id="btn-mute" class="mute" aria-label="소리 켜기/끄기">🔊</button>
+  </main>
+  <script src="vendor/matter.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
