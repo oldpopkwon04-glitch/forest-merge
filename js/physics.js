@@ -94,7 +94,7 @@ function applyQueue(world) {
   }
 }
 
-// 고정 스텝으로 진행. 반환: 실제로 진행한 스텝 수
+// 고정 스텝으로 진행. 반환: 실제로 진행한 월드 시간(ms)
 export function stepWorld(world, dtMs) {
   world.acc = Math.min(world.acc + dtMs, STEP * 5);
   let n = 0;
@@ -105,15 +105,19 @@ export function stepWorld(world, dtMs) {
     applyQueue(world);
     n++;
   }
-  return n;
+  return n * STEP;
 }
 
 // 떨어진 지 1초 넘은 동물 중 윗변이 경계선 위에 있는 게 있나
 export function settledAbove(world, lineY = BOX.lineY) {
+  if (world.time < (world.shakeUntil || 0)) return false; // 흔든 직후엔 튀어오른 걸 넘친 걸로 안 셈
   return bodies(world).some((b) => world.time - b.plugin.bornAt > 1000 && b.position.y - b.plugin.r < lineY && Math.abs(b.velocity.y) < 3);
 }
 
+export const SHAKE_GRACE_MS = 1400;
+
 export function shake(world, rng = Math.random) {
+  world.shakeUntil = world.time + SHAKE_GRACE_MS;
   for (const b of bodies(world)) {
     Matter.Body.setVelocity(b, { x: b.velocity.x + (rng() - 0.5) * 7, y: b.velocity.y - 5 - rng() * 4 });
     Matter.Body.setAngularVelocity(b, (rng() - 0.5) * 0.3);

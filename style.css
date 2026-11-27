@@ -16,7 +16,7 @@ body {
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
 }
-#app { max-width: 480px; height: 100dvh; margin: 0 auto; position: relative; overflow: hidden; background: linear-gradient(#3c7d55, var(--forest-dark)); }
+#app { max-width: 480px; height: 100vh; height: 100dvh; margin: 0 auto; position: relative; overflow: hidden; background: linear-gradient(#3c7d55, var(--forest-dark)); }
 .screen { display: none; position: absolute; inset: 0; flex-direction: column; }
 .screen.active { display: flex; }
 

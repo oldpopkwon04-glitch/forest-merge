@@ -2,6 +2,14 @@ import { LADDER, radiusOf } from './animals.js';
 import { BOX } from './physics.js';
 
 const TAU = Math.PI * 2;
+
+// 오래된 iOS(15 이하) 등 roundRect가 없는 브라우저용 — 없으면 그냥 사각형
+export function ensureRoundRect(proto) {
+  if (proto && typeof proto.roundRect !== 'function') {
+    proto.roundRect = function roundRect(x, y, w, h) { this.rect(x, y, w, h); };
+  }
+}
+if (typeof CanvasRenderingContext2D !== 'undefined') ensureRoundRect(CanvasRenderingContext2D.prototype);
 const INK = '#2a1d16';
 
 function circle(ctx, x, y, r, fill) {

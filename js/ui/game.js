@@ -235,9 +235,9 @@ export function startGame(root, { save, onEnd, rng = Math.random }) {
     if (!paused) {
       if (keys.left) aimX = clampAim(aimX - 0.35 * dt);
       if (keys.right) aimX = clampAim(aimX + 0.35 * dt);
-      stepWorld(world, dt);
+      const worldDt = stepWorld(world, dt);
       keepInside(world);
-      const o = overflowStep(overflow, dt, settledAbove(world));
+      const o = overflowStep(overflow, worldDt, settledAbove(world));
       overflow = o.state;
       danger = o.danger;
       shakeT = Math.max(0, shakeT - dt / 500);
